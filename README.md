@@ -20,8 +20,7 @@
 
 AgriGym turns agricultural consultation questions into executable, multi-step episodes. A vision-language agent can inspect images, retrieve supporting cases, and query advisory tools before submitting a recommendation. The benchmark reports **answer quality** (0–4) and **process reliability** (0–6), with subscores for evidence grounding, trajectory quality, tool efficiency, and visual evidence use.
 
-**Data source: [MIRAGE-MMST](https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE).** The consultation questions, photographs, and expert reference answers originate from MIRAGE. AgriGym adds an executable environment, evidence tools, and trajectory-aware evaluation. [MIRAGE project](https://mirage-benchmark.github.io/) · [MIRAGE paper](https://arxiv.org/abs/2506.20100) · [Dataset license: CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
+**Data source: [MIRAGE-MMST](https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE).** The consultation questions, photographs, and expert reference answers originate from MIRAGE. AgriGym adds an executable environment, evidence tools, and trajectory-aware evaluation. [MIRAGE project](https://mirage-benchmark.github.io/) 
 ## Main results
 
 The study evaluates ten vision-language agents under a shared tool set, step budget, and scoring rubric. Gemini 3.1 Flash-Lite achieves the highest overall score (**7.03/10**). Among open-weight agents, Qwen3-VL-8B-Instruct leads (**4.73/10**). [Experiments, §5](https://arxiv.org/html/2611.36217v1#S5)
