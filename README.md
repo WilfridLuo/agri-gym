@@ -78,5 +78,3 @@ python run.py --task eval --split test --mmst-subset MMST_Standard \
   eprint        = {2611.36217}
 }
 ```
-
-Paper figures and case summaries are sourced from [arXiv v1](https://arxiv.org/html/2611.36217v1), which lists a CC BY 4.0 license.
