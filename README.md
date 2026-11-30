@@ -20,7 +20,7 @@
 
 AgriGym turns agricultural consultation questions into executable, multi-step episodes. A vision-language agent can inspect images, retrieve supporting cases, and query advisory tools before submitting a recommendation. The benchmark reports **answer quality** (0–4) and **process reliability** (0–6), with subscores for evidence grounding, trajectory quality, tool efficiency, and visual evidence use.
 
-**Data source: [MIRAGE-MMST](https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE).** The consultation questions, photographs, and expert reference answers originate from MIRAGE. AgriGym adds an executable environment, evidence tools, and trajectory-aware evaluation. We gratefully acknowledge the MIRAGE authors and the agricultural experts behind the source consultations. [MIRAGE project](https://mirage-benchmark.github.io/) · [MIRAGE paper](https://arxiv.org/abs/2506.20100)
+**Data source: [MIRAGE-MMST](https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE).** The consultation questions, photographs, and expert reference answers originate from MIRAGE. AgriGym adds an executable environment, evidence tools, and trajectory-aware evaluation. [MIRAGE project](https://mirage-benchmark.github.io/) · [MIRAGE paper](https://arxiv.org/abs/2506.20100) · [Dataset license: CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## Main results
 
@@ -63,24 +63,19 @@ python run.py --task eval --split test --mmst-subset MMST_Standard \
 - **Scoring.** Use `--run-judge --judge-backend api --judge-model-type openai --judge-model-name gpt-4o` with `OPENAI_API_KEY` in your environment to select the paper’s default judge. The [implementation appendix](https://arxiv.org/html/2611.36217v1#A1.SS10) describes the full evaluation setup.
 - **Outputs.** Run artifacts are written under `mirage_mmst_output/`, or the path passed to `--output-dir`.
 
-## Acknowledgments and data attribution
-
-We thank **Vardhan Dongre, Chi Gui, Shubham Garg, Hooshang Nayyeri, Gokhan Tur, Dilek Hakkani-Tür, and Vikram S. Adve**, the authors of [MIRAGE](https://arxiv.org/abs/2506.20100), for releasing the source benchmark. We also acknowledge the agricultural experts and consultation contributors whose work underlies it.
-
-AgriGym's consultation data comes from the `MMST_Standard` subset of [MIRAGE-Benchmark/MIRAGE on Hugging Face](https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE). The dataset card lists **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**.
-
 ## Citation
 
 ```bibtex
-@misc{luo2026agrigym,
+@article{luo2026agrigym,
   title         = {{AgriGym}: Benchmarking Evidence-Grounded Tool-Use in
                    Multimodal Agents for Agricultural Consultations},
   author        = {Luo, Boyu and Liu, Yilun and Tang, Yanran and Qiu, Ruihong and Huang, Zi},
+  journal       = {CoRR},
+  volume        = {abs/2611.36217},
   year          = {2026},
-  eprint        = {2611.36217},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  url           = {https://arxiv.org/pdf/2611.36217v1}
+  url           = {https://arxiv.org/abs/2611.36217},
+  eprinttype    = {arXiv},
+  eprint        = {2611.36217}
 }
 ```
 
