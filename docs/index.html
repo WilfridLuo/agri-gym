@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AgriGym, accepted to EACL 2027. Explore agricultural agent trajectories, original MIRAGE images, tool outputs, and separate answer and process scores.">
+  <meta property="og:title" content="AgriGym | Agricultural Agent Trajectories">
+  <meta property="og:description" content="Inspect the evidence behind an agricultural agent's answer.">
+  <meta property="og:image" content="https://wilfridluo.github.io/agri-gym/assets/demo-preview.png">
+  <title>AgriGym | Trajectory Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="replay.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#explorer">Skip to trajectories</a>
+  <header class="site-head shell">
+    <a class="brand" href="./">AgriGym<span class="venue">EACL 2027</span></a>
+    <nav aria-label="Project links">
+      <a href="https://arxiv.org/abs/2611.36217">Paper</a>
+      <a href="https://github.com/WilfridLuo/agri-gym">Code</a>
+      <a href="https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE">Dataset</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro shell" aria-labelledby="title">
+      <div><h1 id="title">AgriGym</h1><p>Evidence-grounded tool use for agricultural consultations.</p></div>
+      <a class="quiet-link" href="#results">Benchmark results</a>
+    </section>
+    <section id="explorer" class="explorer shell" aria-label="Recorded trajectory explorer">
+      <div class="explorer-toolbar"><h2>Recorded trajectories</h2><span class="source-tag">MIRAGE-MMST <span aria-hidden="true">/</span> test split</span></div>
+      <div id="case-picker" class="case-picker" role="group" aria-label="Choose a consultation"></div>
+      <p id="load-state" class="load-state" role="status">Loading saved trajectories...</p>
+      <div id="replay" hidden>
+        <div class="consultation"><p id="case-question"></p><span id="case-id"></span></div>
+        <div class="workbench-grid">
+          <aside class="timeline" aria-label="Trajectory steps">
+            <div class="panel-heading"><h3>Trajectory</h3><span id="step-count"></span></div>
+            <ol id="step-list"></ol>
+            <div class="controls"><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div>
+          </aside>
+          <div class="evidence-pane">
+            <div class="panel-heading"><h3 id="step-title"></h3><span id="media-type" class="secondary"></span></div>
+            <figure class="evidence-image">
+              <a id="image-link" href="#" target="_blank" rel="noopener"><img id="step-image" width="672" height="672" alt=""></a>
+              <figcaption id="image-caption"></figcaption>
+            </figure>
+            <div id="image-picker" class="image-picker" role="group" aria-label="Consultation images"></div>
+            <div id="evidence-output" class="evidence-output" aria-live="polite"></div>
+            <div class="step-reason"><h4>Agent rationale</h4><p id="step-reason"></p></div>
+            <details class="raw-details" id="raw-details"><summary>Tool call &amp; returned feedback</summary><pre id="raw-output"></pre></details>
+          </div>
+          <aside class="scorecard" aria-label="Saved judge scores">
+            <div class="panel-heading"><h3>Evaluation</h3><span id="verdict" class="verdict"></span></div>
+            <div class="subscore answer-score"><div><label for="answer-bar">Answer quality</label><strong id="answer-score"></strong></div><progress id="answer-bar" max="4"></progress></div>
+            <div class="subscore process-score"><div><label for="process-bar">Process reliability</label><strong id="process-score"></strong></div><progress id="process-bar" max="6"></progress></div>
+            <div class="total"><span>Total</span><strong id="total-score"></strong></div>
+            <dl id="subscore-list" class="subscore-list"></dl>
+            <div class="case-observation"><h4>Case observation</h4><p id="case-note"></p></div>
+            <p class="score-note">Final saved scores for this episode. Agent and judge: Qwen3-VL-8B. Automated ratings are not expert endorsements.</p>
+          </aside>
+        </div>
+        <div class="answer-comparison">
+          <section aria-labelledby="agent-answer-title"><h3 id="agent-answer-title">Agent answer</h3><p id="agent-answer"></p></section>
+          <details id="reference-details"><summary>Expert reference &amp; full question</summary><h4>Expert reference</h4><p id="reference-answer"></p><h4>Original question</h4><p id="full-question"></p></details>
+        </div>
+        <div class="replay-source"><span>Saved run replay</span><a href="data/trajectories.json" download>Download records (JSON)</a></div>
+      </div>
+      <noscript><p>JavaScript is required for replay. <a href="data/trajectories.json">Read the saved records</a> or <a href="https://arxiv.org/html/2611.36217v1#A1.SS1">the published case studies</a>.</p></noscript>
+    </section>
+    <section class="published shell" aria-labelledby="published-title">
+      <div class="section-head"><h2 id="published-title">Two cases from the paper</h2><a href="https://arxiv.org/html/2611.36217v1#A1.SS1">Full case studies</a></div>
+      <div class="published-grid">
+        <article><span class="case-outcome">Supported recommendation</span><h3>Maple bladder gall</h3><p>Visual inspection and diagnostic retrieval support a no-treatment recommendation.</p><p class="published-scores">Answer <b>4.00 / 4</b><span>Process <b>5.84 / 6</b></span></p></article>
+        <article><span class="case-outcome warning">Unsupported treatment advice</span><h3>Eastern Filbert Blight</h3><p>The diagnosis is correct, but fungicide advice is unsupported for the mature, extensively damaged tree.</p><p class="published-scores">Answer <b>3.00 / 4</b><span>Process <b>3.50 / 6</b></span></p></article>
+      </div>
+      <p class="section-note">Published summaries and scores from Appendix A.1. These are separate from the local-judge records in the explorer.</p>
+    </section>
+    <section id="results" class="results shell" aria-labelledby="results-title">
+      <div class="section-head"><h2 id="results-title">Benchmark results</h2><a href="https://arxiv.org/html/2611.36217v1#S5">Experiments</a></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark results table">
+        <table>
+          <caption>Main paper results. GPT-4o judge; scores retain the paper's reported rounding.</caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Total <small>/ 10</small></th><th scope="col">Answer <small>/ 4</small></th><th scope="col">Process <small>/ 6</small></th><th scope="col">Avg. steps</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Gemini 3.1 Flash-Lite</th><td>7.03</td><td>2.63</td><td>4.41</td><td>2.45</td></tr>
+            <tr><th scope="row">GPT-4o</th><td>5.18</td><td>1.70</td><td>3.48</td><td>3.66</td></tr>
+            <tr><th scope="row">Qwen3-VL-8B-Instruct</th><td>4.73</td><td>1.72</td><td>3.01</td><td>4.73</td></tr>
+            <tr><th scope="row">Qwen3-VL-4B-Instruct</th><td>4.42</td><td>1.44</td><td>2.98</td><td>4.74</td></tr>
+            <tr><th scope="row">Gemma-3-12B-IT</th><td>3.67</td><td>0.96</td><td>2.71</td><td>4.33</td></tr>
+            <tr><th scope="row">InternVL3.5-4B-Instruct</th><td>3.65</td><td>1.43</td><td>2.22</td><td>4.72</td></tr>
+            <tr><th scope="row">InternVL3.5-2B-Instruct</th><td>3.27</td><td>1.17</td><td>2.10</td><td>4.25</td></tr>
+            <tr><th scope="row">Qwen3-VL-2B-Instruct</th><td>3.09</td><td>1.01</td><td>2.09</td><td>4.89</td></tr>
+            <tr><th scope="row">Gemma-3-4B-IT</th><td>2.24</td><td>0.48</td><td>1.76</td><td>3.88</td></tr>
+            <tr><th scope="row">DeepSeek-VL2-Small</th><td>0.96</td><td>0.15</td><td>0.81</td><td>5.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="protocol shell" aria-labelledby="protocol-title">
+      <div class="section-head"><h2 id="protocol-title">The evaluation workflow</h2><a href="https://arxiv.org/html/2611.36217v1#S4">Method</a></div>
+      <a href="assets/overview.png"><img src="assets/overview.png" width="1183" height="417" loading="lazy" alt="AgriGym: observe a consultation, acquire visual and retrieved evidence, submit an answer, and evaluate answer quality and process reliability."></a>
+    </section>
+    <section id="dataset" class="attribution shell" aria-labelledby="dataset-title">
+      <h2 id="dataset-title">Built on MIRAGE</h2>
+      <p>AgriGym uses the consultation questions, images, and expert reference answers from <a href="https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE">MIRAGE-MMST</a>. We thank the MIRAGE authors and the agricultural experts whose work makes this evaluation possible. AgriGym adds the executable tool environment and trajectory evaluation.</p>
+      <p><a href="https://mirage-benchmark.github.io/">MIRAGE project</a><a href="https://arxiv.org/abs/2506.20100">MIRAGE paper</a><a href="https://creativecommons.org/licenses/by-sa/4.0/">Dataset: CC BY-SA 4.0</a></p>
+    </section>
+  </main>
+  <footer class="site-foot shell"><span>AgriGym · The University of Queensland · EACL 2027</span><a href="https://github.com/WilfridLuo/agri-gym#citation">Citation &amp; source credits</a></footer>
+</body>
+</html>

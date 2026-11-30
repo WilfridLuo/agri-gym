@@ -12,7 +12,7 @@ api_keys.env
 *.pem
 
 # Data, model caches, and outputs
-data/
+/data/
 mirage_mmst_output/
 demo_output/
 demo_test/
