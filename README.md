@@ -4,7 +4,7 @@
   <strong>Benchmarking Evidence-Grounded Tool-Use in Multimodal Agents for Agricultural Consultations</strong>
 </p>
 
-<p align="center">Boyu Luo · Yilun Liu · Yanran Tang · Ruihong Qiu · Zi Huang<br>The University of Queensland · Accepted to EACL 2027</p>
+<p align="center">Boyu Luo · Yilun Liu · Yanran Tang · Ruihong Qiu · Zi Huang<br>The University of Queensland · Accepted to EACL 2027 findinds</p>
 
 <p align="center">
   <a href="https://arxiv.org/pdf/2611.36217v1"><strong>Paper</strong></a> ·
