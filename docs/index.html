@@ -3,109 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AgriGym, accepted to EACL 2027. Explore agricultural agent trajectories, original MIRAGE images, tool outputs, and separate answer and process scores.">
-  <meta property="og:title" content="AgriGym | Agricultural Agent Trajectories">
-  <meta property="og:description" content="Inspect the evidence behind an agricultural agent's answer.">
+  <meta name="theme-color" content="#f8fcf9">
+  <meta name="description" content="AgriGym at EACL 2027. Recorded agricultural consultations: an agent gathers visual and retrieved evidence from its environment before answering.">
+  <meta property="og:title" content="AgriGym | A consultation in motion">
+  <meta property="og:description" content="Real consultations. Recorded tools. The evidence behind an answer.">
   <meta property="og:image" content="https://wilfridluo.github.io/agri-gym/assets/demo-preview.png">
-  <title>AgriGym | Trajectory Explorer</title>
+  <title>AgriGym | A consultation in motion</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/nunito.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="assets/icons.js" defer></script>
   <script src="replay.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#explorer">Skip to trajectories</a>
+  <a class="skip-link" href="#consultation">Skip to consultation</a>
   <header class="site-head shell">
-    <a class="brand" href="./">AgriGym<span class="venue">EACL 2027</span></a>
+    <a class="brand" href="./"><span class="brand-mark"><i data-icon="Sprout"></i></span>AgriGym</a>
     <nav aria-label="Project links">
-      <a href="https://arxiv.org/abs/2611.36217">Paper</a>
-      <a href="https://github.com/WilfridLuo/agri-gym">Code</a>
-      <a href="https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE">Dataset</a>
+      <a href="https://arxiv.org/abs/2611.36217"><i data-icon="BookOpen"></i><span>Paper</span></a>
+      <a href="https://github.com/WilfridLuo/agri-gym"><i data-icon="Github"></i><span>GitHub</span></a>
+      <span class="venue">EACL 2027</span>
     </nav>
   </header>
   <main>
     <section class="intro shell" aria-labelledby="title">
-      <div><h1 id="title">AgriGym</h1><p>Evidence-grounded tool use for agricultural consultations.</p></div>
-      <a class="quiet-link" href="#results">Benchmark results</a>
+      <div class="intro-flower" aria-hidden="true"><i data-icon="Flower2"></i></div>
+      <h1 id="title">AgriGym</h1>
+      <p>Agricultural consultations, one piece of evidence at a time.</p>
     </section>
-    <section id="explorer" class="explorer shell" aria-label="Recorded trajectory explorer">
-      <div class="explorer-toolbar"><h2>Recorded trajectories</h2><span class="source-tag">MIRAGE-MMST <span aria-hidden="true">/</span> test split</span></div>
-      <div id="case-picker" class="case-picker" role="group" aria-label="Choose a consultation"></div>
-      <p id="load-state" class="load-state" role="status">Loading saved trajectories...</p>
-      <div id="replay" hidden>
-        <div class="consultation"><p id="case-question"></p><span id="case-id"></span></div>
-        <div class="workbench-grid">
-          <aside class="timeline" aria-label="Trajectory steps">
-            <div class="panel-heading"><h3>Trajectory</h3><span id="step-count"></span></div>
-            <ol id="step-list"></ol>
-            <div class="controls"><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div>
-          </aside>
-          <div class="evidence-pane">
-            <div class="panel-heading"><h3 id="step-title"></h3><span id="media-type" class="secondary"></span></div>
-            <figure class="evidence-image">
-              <a id="image-link" href="#" target="_blank" rel="noopener"><img id="step-image" width="672" height="672" alt=""></a>
-              <figcaption id="image-caption"></figcaption>
-            </figure>
-            <div id="image-picker" class="image-picker" role="group" aria-label="Consultation images"></div>
-            <div id="evidence-output" class="evidence-output" aria-live="polite"></div>
-            <div class="step-reason"><h4>Agent rationale</h4><p id="step-reason"></p></div>
-            <details class="raw-details" id="raw-details"><summary>Tool call &amp; returned feedback</summary><pre id="raw-output"></pre></details>
+    <section id="consultation" class="consultation shell" aria-label="Recorded agent and environment interaction">
+      <div class="case-bar">
+        <div id="case-picker" class="case-picker" role="tablist" aria-label="Consultation cases"></div>
+        <span class="record-label"><i data-icon="Layers"></i>Recorded episode</span>
+      </div>
+      <div id="load-state" class="load-state" role="status"><i data-icon="Sprout"></i><p>Opening the field notes...</p></div>
+      <div id="replay" hidden role="tabpanel" tabindex="0">
+        <div class="question-line"><i data-icon="MessageCircle"></i><p id="case-question"></p><span id="case-id"></span></div>
+        <div id="stage" class="stage" data-phase="think">
+          <section class="agent-side" aria-labelledby="agent-label">
+            <div class="role-heading">
+              <span class="avatar agent-avatar"><i data-icon="Bot"></i><span class="avatar-leaf"><i data-icon="Leaf"></i></span></span>
+              <div><h2 id="agent-label">Agent</h2><p>Qwen3-VL-8B</p></div>
+              <span id="agent-status" class="role-status">Observing</span>
+            </div>
+            <div class="thought-paper">
+              <span id="thought-label" class="paper-label">Working hypothesis</span>
+              <p id="agent-thought"></p>
+              <span class="paper-corner" aria-hidden="true"></span>
+            </div>
+            <div class="action-line"><span id="action-icon" class="action-icon"></span><div><span class="small-label">Action</span><code id="action-name"></code></div></div>
+            <p id="agent-reason" class="agent-reason"></p>
+            <div class="ledger"><i data-icon="Layers"></i><span id="ledger-text"></span></div>
+          </section>
+          <div class="exchange" aria-hidden="true">
+            <span class="exchange-label">action</span><div class="exchange-track outbound"><span></span></div>
+            <div class="exchange-track inbound"><span></span></div><span class="exchange-label">observation</span>
           </div>
-          <aside class="scorecard" aria-label="Saved judge scores">
-            <div class="panel-heading"><h3>Evaluation</h3><span id="verdict" class="verdict"></span></div>
-            <div class="subscore answer-score"><div><label for="answer-bar">Answer quality</label><strong id="answer-score"></strong></div><progress id="answer-bar" max="4"></progress></div>
-            <div class="subscore process-score"><div><label for="process-bar">Process reliability</label><strong id="process-score"></strong></div><progress id="process-bar" max="6"></progress></div>
-            <div class="total"><span>Total</span><strong id="total-score"></strong></div>
-            <dl id="subscore-list" class="subscore-list"></dl>
-            <div class="case-observation"><h4>Case observation</h4><p id="case-note"></p></div>
-            <p class="score-note">Final saved scores for this episode. Agent and judge: Qwen3-VL-8B. Automated ratings are not expert endorsements.</p>
-          </aside>
+          <section class="environment-side" aria-labelledby="environment-label">
+            <div class="role-heading"><span class="avatar environment-avatar"><i data-icon="Sprout"></i></span><div><h2 id="environment-label">Environment</h2><p>Images &amp; knowledge base</p></div><span id="env-status" class="role-status">Ready</span></div>
+            <figure class="image-board">
+              <div id="image-viewport" class="image-viewport">
+                <img id="step-image" width="672" height="672" alt="" decoding="async">
+                <span id="crop-region" class="crop-region" hidden><span></span><span></span><span></span><span></span></span>
+                <span class="scan-light" aria-hidden="true"></span>
+                <button id="expand-image" class="icon-button image-expand" type="button" aria-label="Enlarge image" data-tooltip="Enlarge image"><i data-icon="Expand"></i></button>
+              </div>
+              <figcaption><span id="image-caption"></span><div id="image-picker" class="image-picker" role="group" aria-label="Consultation images"></div></figcaption>
+            </figure>
+            <div class="observation"><span id="observation-icon" class="observation-icon"></span><div><span class="small-label">Observation</span><p id="observation-text"></p></div></div>
+            <div id="evidence-output" class="evidence-output"></div>
+          </section>
         </div>
-        <div class="answer-comparison">
-          <section aria-labelledby="agent-answer-title"><h3 id="agent-answer-title">Agent answer</h3><p id="agent-answer"></p></section>
-          <details id="reference-details"><summary>Expert reference &amp; full question</summary><h4>Expert reference</h4><p id="reference-answer"></p><h4>Original question</h4><p id="full-question"></p></details>
+        <div class="playback">
+          <div class="transport">
+            <div class="transport-left"><button id="restart" class="icon-button" type="button" aria-label="Restart episode" data-tooltip="Restart episode"><i data-icon="RotateCcw"></i></button><span class="transport-divider"></span><button id="previous" class="icon-button" type="button" aria-label="Previous step" data-tooltip="Previous step"><i data-icon="SkipBack"></i></button><button id="play" class="icon-button play-button" type="button" aria-label="Pause playback" data-tooltip="Pause playback"><i data-icon="Pause"></i></button><button id="next" class="icon-button" type="button" aria-label="Next step" data-tooltip="Next step"><i data-icon="SkipForward"></i></button></div>
+            <p id="playback-status" class="playback-status" role="status" aria-live="off"></p>
+            <div class="transport-right"><label class="speed-control" data-tooltip="Playback speed"><select id="speed" aria-label="Playback speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select><i data-icon="ChevronDown"></i></label><a class="icon-button" href="data/trajectories.json" download aria-label="Download recorded trajectories" data-tooltip="Download records"><i data-icon="Download"></i></a></div>
+          </div>
+          <ol id="step-list" class="step-list" aria-label="Trajectory steps"></ol>
+          <div class="seek-row"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Episode progress"><span id="step-count"></span></div>
         </div>
-        <div class="replay-source"><span>Saved run replay</span><a href="data/trajectories.json" download>Download records (JSON)</a></div>
+        <details id="episode-details" class="episode-details">
+          <summary><span><i data-icon="ClipboardCheck"></i>Answer &amp; evaluation</span><span class="summary-scores"><span id="answer-summary"></span><span id="process-summary"></span><i data-icon="ChevronDown"></i></span></summary>
+          <div class="evaluation-body">
+            <div class="answer-columns"><section><h3>Agent answer</h3><p id="agent-answer"></p></section><section><h3>Expert reference</h3><p id="reference-answer"></p></section></div>
+            <div class="evaluation-row"><div class="main-scores"><div><span>Answer</span><strong id="answer-score"></strong><progress id="answer-bar" max="4" aria-label="Answer score"></progress></div><div><span>Process</span><strong id="process-score"></strong><progress id="process-bar" max="6" aria-label="Process score"></progress></div></div><dl id="subscore-list" class="subscore-list"></dl></div>
+            <p id="case-note" class="case-note"></p><p class="judge-note">Saved Qwen3-VL-8B judge ratings, not expert endorsements or the paper's GPT-4o scores.</p>
+          </div>
+        </details>
+        <details id="record-details" class="record-details"><summary><span><i data-icon="Braces"></i>Recorded step</span><i data-icon="ChevronDown"></i></summary><h3>Original question</h3><p id="full-question"></p><h3>Tool call &amp; returned feedback</h3><pre id="raw-output"></pre></details>
       </div>
-      <noscript><p>JavaScript is required for replay. <a href="data/trajectories.json">Read the saved records</a> or <a href="https://arxiv.org/html/2611.36217v1#A1.SS1">the published case studies</a>.</p></noscript>
-    </section>
-    <section class="published shell" aria-labelledby="published-title">
-      <div class="section-head"><h2 id="published-title">Two cases from the paper</h2><a href="https://arxiv.org/html/2611.36217v1#A1.SS1">Full case studies</a></div>
-      <div class="published-grid">
-        <article><span class="case-outcome">Supported recommendation</span><h3>Maple bladder gall</h3><p>Visual inspection and diagnostic retrieval support a no-treatment recommendation.</p><p class="published-scores">Answer <b>4.00 / 4</b><span>Process <b>5.84 / 6</b></span></p></article>
-        <article><span class="case-outcome warning">Unsupported treatment advice</span><h3>Eastern Filbert Blight</h3><p>The diagnosis is correct, but fungicide advice is unsupported for the mature, extensively damaged tree.</p><p class="published-scores">Answer <b>3.00 / 4</b><span>Process <b>3.50 / 6</b></span></p></article>
-      </div>
-      <p class="section-note">Published summaries and scores from Appendix A.1. These are separate from the local-judge records in the explorer.</p>
-    </section>
-    <section id="results" class="results shell" aria-labelledby="results-title">
-      <div class="section-head"><h2 id="results-title">Benchmark results</h2><a href="https://arxiv.org/html/2611.36217v1#S5">Experiments</a></div>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark results table">
-        <table>
-          <caption>Main paper results. GPT-4o judge; scores retain the paper's reported rounding.</caption>
-          <thead><tr><th scope="col">Agent</th><th scope="col">Total <small>/ 10</small></th><th scope="col">Answer <small>/ 4</small></th><th scope="col">Process <small>/ 6</small></th><th scope="col">Avg. steps</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Gemini 3.1 Flash-Lite</th><td>7.03</td><td>2.63</td><td>4.41</td><td>2.45</td></tr>
-            <tr><th scope="row">GPT-4o</th><td>5.18</td><td>1.70</td><td>3.48</td><td>3.66</td></tr>
-            <tr><th scope="row">Qwen3-VL-8B-Instruct</th><td>4.73</td><td>1.72</td><td>3.01</td><td>4.73</td></tr>
-            <tr><th scope="row">Qwen3-VL-4B-Instruct</th><td>4.42</td><td>1.44</td><td>2.98</td><td>4.74</td></tr>
-            <tr><th scope="row">Gemma-3-12B-IT</th><td>3.67</td><td>0.96</td><td>2.71</td><td>4.33</td></tr>
-            <tr><th scope="row">InternVL3.5-4B-Instruct</th><td>3.65</td><td>1.43</td><td>2.22</td><td>4.72</td></tr>
-            <tr><th scope="row">InternVL3.5-2B-Instruct</th><td>3.27</td><td>1.17</td><td>2.10</td><td>4.25</td></tr>
-            <tr><th scope="row">Qwen3-VL-2B-Instruct</th><td>3.09</td><td>1.01</td><td>2.09</td><td>4.89</td></tr>
-            <tr><th scope="row">Gemma-3-4B-IT</th><td>2.24</td><td>0.48</td><td>1.76</td><td>3.88</td></tr>
-            <tr><th scope="row">DeepSeek-VL2-Small</th><td>0.96</td><td>0.15</td><td>0.81</td><td>5.00</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <section class="protocol shell" aria-labelledby="protocol-title">
-      <div class="section-head"><h2 id="protocol-title">The evaluation workflow</h2><a href="https://arxiv.org/html/2611.36217v1#S4">Method</a></div>
-      <a href="assets/overview.png"><img src="assets/overview.png" width="1183" height="417" loading="lazy" alt="AgriGym: observe a consultation, acquire visual and retrieved evidence, submit an answer, and evaluate answer quality and process reliability."></a>
-    </section>
-    <section id="dataset" class="attribution shell" aria-labelledby="dataset-title">
-      <h2 id="dataset-title">Built on MIRAGE</h2>
-      <p>AgriGym uses the consultation questions, images, and expert reference answers from <a href="https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE">MIRAGE-MMST</a>. We thank the MIRAGE authors and the agricultural experts whose work makes this evaluation possible. AgriGym adds the executable tool environment and trajectory evaluation.</p>
-      <p><a href="https://mirage-benchmark.github.io/">MIRAGE project</a><a href="https://arxiv.org/abs/2506.20100">MIRAGE paper</a><a href="https://creativecommons.org/licenses/by-sa/4.0/">Dataset: CC BY-SA 4.0</a></p>
+      <noscript><p>JavaScript is required for the replay. <a href="data/trajectories.json">Read the saved records.</a></p></noscript>
     </section>
   </main>
-  <footer class="site-foot shell"><span>AgriGym · The University of Queensland · EACL 2027</span><a href="https://github.com/WilfridLuo/agri-gym#citation">Citation &amp; source credits</a></footer>
+  <footer class="site-foot shell"><span><i data-icon="Sprout"></i>AgriGym <span class="foot-separator">/</span> The University of Queensland</span><span>Consultations from <a href="https://huggingface.co/datasets/MIRAGE-Benchmark/MIRAGE">MIRAGE-MMST</a> <span class="foot-separator">/</span> <a href="assets/cases/ATTRIBUTION.md">CC BY-SA 4.0 &amp; credits</a></span></footer>
+  <dialog id="image-dialog" class="image-dialog"><div class="dialog-heading"><p id="dialog-caption"></p><button id="close-dialog" class="icon-button" type="button" aria-label="Close image" data-tooltip="Close"><i data-icon="X"></i></button></div><img id="dialog-image" alt=""></dialog>
 </body>
 </html>
